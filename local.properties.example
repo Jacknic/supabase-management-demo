@@ -1,0 +1,10 @@
+# Supabase Configuration
+# 复制此文件为 local.properties 并填入实际的 Supabase 配置信息
+
+# Supabase 项目 URL
+# 从 Supabase Dashboard -> Settings -> API -> Project URL 获取
+SUPABASE_URL=https://your-project.supabase.co
+
+# Supabase 公开密钥 (anon/public key)
+# 从 Supabase Dashboard -> Settings -> API -> anon/public key 获取
+SUPABASE_PUBLISHABLE_KEY=your-anon-public-key-here

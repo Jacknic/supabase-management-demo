@@ -2,6 +2,32 @@
 
 本项目的 CI/CD 工作流使用 GitHub Actions 自动化构建、测试和发布。
 
+## 必需配置
+
+在首次运行工作流之前，需要在 GitHub 仓库中配置以下 Secrets：
+
+### 配置步骤
+
+1. 进入 GitHub 仓库页面
+2. 点击 **Settings** → **Secrets and variables** → **Actions**
+3. 点击 **New repository secret** 添加以下 secrets：
+
+### 必需的 Secrets
+
+| Secret 名称 | 说明 | 示例 |
+|------------|------|------|
+| `SUPABASE_URL` | Supabase 项目 URL | `https://your-project.supabase.co` |
+| `SUPABASE_PUBLISHABLE_KEY` | Supabase 公开密钥 | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...` |
+
+### 如何获取 Supabase 配置
+
+1. 登录 [Supabase Dashboard](https://supabase.com/dashboard)
+2. 选择你的项目
+3. 进入 **Settings** → **API**
+4. 复制以下信息：
+   - **Project URL** → 添加为 `SUPABASE_URL`
+   - **anon/public key** → 添加为 `SUPABASE_PUBLISHABLE_KEY`
+
 ## 工作流文件
 
 ### 1. `android-ci.yml` - 持续集成
@@ -68,6 +94,31 @@ git push origin 1.0.0
 # 构建 Release APK
 ./gradlew assembleRelease
 ```
+
+## 本地开发配置
+
+在本地开发时，需要在项目根目录创建 `local.properties` 文件并添加 Supabase 配置。
+
+### 快速开始
+
+1. 复制示例配置文件：
+   ```bash
+   cp local.properties.example local.properties
+   ```
+
+2. 编辑 `local.properties` 文件，填入实际的 Supabase 配置：
+
+```properties
+# local.properties
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY=your-anon-public-key
+```
+
+**重要提示：**
+- `local.properties` 文件已添加到 `.gitignore`，不会被提交到仓库
+- 在 CI/CD 环境中，这些配置会自动从 GitHub Secrets 注入
+- 请确保本地和 CI 环境使用相同的 Supabase 项目配置
+- 不要将包含真实密钥的 `local.properties` 提交到代码仓库
 
 ## 环境变量
 
