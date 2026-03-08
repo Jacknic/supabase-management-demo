@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">产品管理</string>
+    <string name="product_details_text_screen_title">产品详情</string>
+    <string name="product_list_text_screen_title">产品列表</string>
+    <string name="add_product_text_screen_title">添加产品</string>
+</resources>
