@@ -31,4 +31,9 @@ dependencies {
 
     implementation(ktor.client.cio)
     implementation(libs.hilt.core)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockk)
+    testImplementation(kotlin("test"))
 }
